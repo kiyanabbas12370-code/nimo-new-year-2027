@@ -184,6 +184,52 @@
       from { opacity: 0; transform: translateY(7px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .addition-card { width: min(100%, 760px); }
+    .addition-card .eyebrow { margin-bottom: 22px; }
+    .addition-card h2 {
+      margin: 0;
+      color: var(--pink);
+      font: 400 clamp(36px, 7vw, 62px)/1.08 var(--serif);
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    .addition-card p { margin-top: 19px; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .photo-grid img {
+      width: 100%;
+      height: clamp(150px, 27vw, 235px);
+      object-fit: cover;
+      border: 1px solid rgba(244,215,156,.32);
+      border-radius: 4px;
+    }
+    .story-timeline {
+      margin: 26px 0 0;
+      padding: 0 0 0 22px;
+      border-left: 1px solid rgba(244,215,156,.5);
+      list-style: none;
+      text-align: left;
+    }
+    .story-timeline li { position: relative; margin: 0 0 24px; }
+    .story-timeline li:last-child { margin-bottom: 0; }
+    .story-timeline li:before {
+      position: absolute;
+      top: 5px;
+      left: -27px;
+      width: 9px;
+      height: 9px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: var(--plum);
+      content: "";
+    }
+    .story-timeline time { color: var(--gold); font: italic 400 18px var(--serif); }
+    .story-timeline p { margin-top: 7px; }
+    .song-name { color: var(--gold); font: italic 400 clamp(24px, 5vw, 38px)/1.25 var(--serif); }
     .final { text-align: center; max-width: 700px; }
     .final h2 { font-size: clamp(52px, 10vw, 105px); }
     .final p { max-width: 470px; margin: 22px auto 0; color: #d7c8d8; font: 400 17px/1.8 var(--serif); }
@@ -231,6 +277,11 @@
       .journey-card h2 { font-size: clamp(34px, 10vw, 46px); }
       .journey-verse { font-size: 15px; line-height: 1.78; }
       .journey-verse p { margin-bottom: 16px; }
+      .addition-card { padding: 32px 23px; }
+      .photo-grid { gap: 9px; }
+      .photo-grid img { height: clamp(125px, 42vw, 180px); }
+      .story-timeline { padding-left: 19px; }
+      .story-timeline li:before { left: -24px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -301,7 +352,111 @@
         </div>
       </article>
       <button class="scroll-control prev" type="button" data-scroll="letter" aria-label="Scroll back to the note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>the note</button>
-      <button class="scroll-control" type="button" data-scroll="final" aria-label="Scroll to the new year">one more wish <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="scroll-control" type="button" data-scroll="first-impression" aria-label="Scroll to the first impression">one more thing <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+    <section class="scene" id="first-impression" aria-labelledby="first-impression-title">
+      <article class="letter addition-card">
+        <div class="eyebrow">the first thing I noticed</div>
+        <h2 id="first-impression-title">My First Impression of You</h2>
+        <p>The first thing I noticed about you was that you were different from everyone else. You had a different kind of energy. There was something special about you that made you stand out.</p>
+        <p>You're truly one of a kind, Nimo. ❤️</p>
+      </article>
+      <button class="scroll-control prev" type="button" data-scroll="journey" aria-label="Scroll back to our journey"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>our journey</button>
+      <button class="scroll-control" type="button" data-scroll="everything-about-you" aria-label="Scroll to everything about you">the little things <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+    <section class="scene" id="everything-about-you" aria-labelledby="everything-about-you-title">
+      <article class="letter addition-card">
+        <div class="eyebrow">all the little things</div>
+        <h2 id="everything-about-you-title">Everything About You</h2>
+        <p>Your eyes, your hair, your smile, your little habits, your personality, and even those parts of yourself that you sometimes feel insecure about.</p>
+        <p>I appreciate all the little things that make you who you are. You don't have to be perfect to be special. Just being yourself is enough. ❤️</p>
+      </article>
+      <button class="scroll-control prev" type="button" data-scroll="first-impression" aria-label="Scroll back to my first impression"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>first impression</button>
+      <button class="scroll-control" type="button" data-scroll="memories" aria-label="Scroll to our memories">our memories <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+    <section class="scene" id="memories" aria-labelledby="memories-title">
+      <article class="letter addition-card">
+        <div class="eyebrow">little moments, kept close</div>
+        <h2 id="memories-title">Our Beautiful Memories</h2>
+        <p>Four pictures, countless memories. 📸</p>
+        <div class="photo-grid">
+          <img src="5F2A3236-427E-44B8-BA47-0463080AAB49.jpeg" alt="A favorite memory together">
+          <img src="IMG_1045.jpeg" alt="A special moment together">
+          <img src="IMG_1733.jpeg" alt="A lovely memory together">
+          <img src="IMG_2253.jpeg" alt="Another treasured moment together">
+        </div>
+      </article>
+      <button class="scroll-control prev" type="button" data-scroll="everything-about-you" aria-label="Scroll back to everything about you"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>the little things</button>
+      <button class="scroll-control" type="button" data-scroll="promise" aria-label="Scroll to my promise">a promise <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+    <section class="scene" id="promise" aria-labelledby="promise-title">
+      <article class="letter addition-card">
+        <div class="eyebrow">always, from me to you</div>
+        <h2 id="promise-title">A Promise From Me</h2>
+        <p>I promise to always support you, appreciate you, and stand by you through every chapter.</p>
+        <p>I want to see you achieve everything you dream of. Whenever life gets difficult, I hope you remember that you deserve kindness, happiness and support.</p>
+        <p>You will always have a special place in my heart. ❤️</p>
+      </article>
+      <button class="scroll-control prev" type="button" data-scroll="memories" aria-label="Scroll back to our memories"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>our memories</button>
+      <button class="scroll-control" type="button" data-scroll="wish-2027" aria-label="Scroll to my wish for 2027">one little wish <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+    <section class="scene" id="wish-2027" aria-labelledby="wish-2027-title">
+      <article class="letter addition-card">
+        <div class="eyebrow">for the year ahead</div>
+        <h2 id="wish-2027-title">My Wish for Your 2027</h2>
+        <p>I don't have a long list of wishes. I just want you to be happy.</p>
+        <p>May this year bring you beautiful moments, success, peace, endless smiles and everything your heart wishes for.</p>
+        <p>Keep shining, Nimo. ❤️</p>
+      </article>
+      <button class="scroll-control prev" type="button" data-scroll="promise" aria-label="Scroll back to my promise"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>my promise</button>
+      <button class="scroll-control" type="button" data-scroll="timeline" aria-label="Scroll to our timeline">our timeline <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+    <section class="scene" id="timeline" aria-labelledby="timeline-title">
+      <article class="letter addition-card">
+        <div class="eyebrow">three dates, one story</div>
+        <h2 id="timeline-title">Our Little Timeline</h2>
+        <ol class="story-timeline">
+          <li>
+            <time datetime="2026-07-21">21 July 2026</time>
+            <p>The beginning of our journey at Mehran University.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-31">31 December 2026</time>
+            <p>Looking back at a year that gave me you.</p>
+          </li>
+          <li>
+            <time datetime="2027-01-01">1 January 2027</time>
+            <p>A new year, new memories and another chapter.</p>
+          </li>
+        </ol>
+      </article>
+      <button class="scroll-control prev" type="button" data-scroll="wish-2027" aria-label="Scroll back to my wish for 2027"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>my wish</button>
+      <button class="scroll-control" type="button" data-scroll="song" aria-label="Scroll to our song">our song <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+    <section class="scene" id="song" aria-labelledby="song-title">
+      <article class="letter addition-card">
+        <div class="eyebrow">a song that feels like us</div>
+        <h2 id="song-title">Favourite Song</h2>
+        <p class="song-name">Can’t Help Falling in Love</p>
+        <p>Some songs just feel like a memory. You can play or pause it anytime with the music button at the top. ❤️</p>
+      </article>
+      <button class="scroll-control prev" type="button" data-scroll="timeline" aria-label="Scroll back to our timeline"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>our timeline</button>
+      <button class="scroll-control" type="button" data-scroll="secret-message" aria-label="Scroll to the final secret message">one last surprise <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+    <section class="scene" id="secret-message" aria-labelledby="secret-message-title">
+      <article class="letter addition-card">
+        <div class="eyebrow">one last little secret</div>
+        <h2 id="secret-message-title">One Last Surprise...</h2>
+        <p>There's something I still want to tell you.</p>
+        <button class="open-button" id="revealSecret" type="button" aria-expanded="false" aria-controls="secretMessage">Open My Heart ❤️</button>
+        <div id="secretMessage" hidden>
+          <h2>NIMOOOOOO 😭❤️</h2>
+          <p>I love youuuuu nimoo buht ziada ziada se bhi ziada usse bhi ziadaaa😭❤️</p>
+          <p>Happy New Year 2027, Janaan! ❤️</p>
+        </div>
+      </article>
+      <button class="scroll-control prev" type="button" data-scroll="song" aria-label="Scroll back to our song"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>our song</button>
+      <button class="scroll-control" type="button" data-scroll="final" aria-label="Scroll to the new year">one last wish <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </section>
     <section class="scene" id="final" aria-labelledby="final-title">
       <div class="final">
@@ -311,7 +466,7 @@
         <p>Whatever this new year brings, I hope we meet it with open hearts and a little sparkle.</p>
         <span class="year">2027</span>
       </div>
-      <button class="scroll-control prev" type="button" data-scroll="journey" aria-label="Scroll back to our journey"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>our journey</button>
+      <button class="scroll-control prev" type="button" data-scroll="secret-message" aria-label="Scroll back to the final secret message"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>the secret</button>
       <button class="scroll-control" type="button" data-scroll="home" aria-label="Return to the beginning">from the top <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </section>
   </main>
@@ -507,6 +662,14 @@
       });
 
       $("#openFromCover").addEventListener("click", openSurprise);
+
+      $("#revealSecret").addEventListener("click", (event) => {
+        const button = event.currentTarget;
+        $("#secretMessage").hidden = false;
+        button.setAttribute("aria-expanded", "true");
+        button.textContent = "My heart is yours ❤️";
+        if (!reduceMotion) burst(window.innerWidth * .5, window.innerHeight * .36, true);
+      });
     })();
   </script>
 </body>
