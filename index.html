@@ -190,6 +190,7 @@
       <span id="musicLabel">Music off</span>
     </button>
   </header>
+  <audio id="backgroundMusic" src="song.mp3" preload="none" loop></audio>
   <main>
     <section class="scene hero" id="home" aria-labelledby="hero-title">
       <div>
@@ -305,87 +306,42 @@
         });
       });
 
-      let audioContext;
-      let masterGain;
-      let musicTimer;
-      let noteIndex = 0;
       let musicOn = false;
-      const melody = [
-        [261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 440.00],
-        [174.61, 220.00, 261.63, 349.23], [196.00, 246.94, 293.66, 392.00]
-      ];
-      function playNote() {
-        if (!audioContext || !masterGain || audioContext.state !== "running") return;
-        const chord = melody[Math.floor(noteIndex / 4) % melody.length];
-        const frequency = chord[noteIndex % chord.length];
-        const now = audioContext.currentTime;
-        const tone = audioContext.createOscillator();
-        const volume = audioContext.createGain();
-        tone.type = "sine";
-        tone.frequency.setValueAtTime(frequency, now);
-        volume.gain.setValueAtTime(0.0001, now);
-        volume.gain.exponentialRampToValueAtTime(0.11, now + 0.14);
-        volume.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
-        tone.connect(volume);
-        volume.connect(masterGain);
-        tone.start(now);
-        tone.stop(now + 2.85);
-        if (noteIndex % 4 === 0) {
-          const bass = audioContext.createOscillator();
-          const bassGain = audioContext.createGain();
-          bass.type = "triangle";
-          bass.frequency.value = chord[0] / 2;
-          bassGain.gain.setValueAtTime(0.0001, now);
-          bassGain.gain.exponentialRampToValueAtTime(0.055, now + 0.2);
-          bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
-          bass.connect(bassGain);
-          bassGain.connect(masterGain);
-          bass.start(now);
-          bass.stop(now + 3.45);
-        }
-        noteIndex += 1;
+      const audio = $("#backgroundMusic");
+      const musicButton = $("#musicToggle");
+      const musicLabel = $("#musicLabel");
+      function updateMusicControl(enabled, unavailable = false) {
+        musicOn = enabled;
+        musicButton.setAttribute("aria-pressed", String(enabled));
+        musicButton.setAttribute("aria-label", unavailable ? "Music unavailable" : enabled ? "Turn music off" : "Turn music on");
+        musicLabel.textContent = unavailable ? "Music unavailable" : enabled ? "Music on" : "Music off";
       }
-      async function setMusic(enabled) {
+      function handleAudioError() {
+        audio.pause();
+        updateMusicControl(false, true);
+      }
+      audio.addEventListener("error", handleAudioError);
+
+      function setMusic(enabled) {
         if (enabled) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) {
-            $("#musicLabel").textContent = "Audio unavailable";
-            return;
+          if (!audio.paused) return;
+          try {
+            const playback = audio.play();
+            updateMusicControl(true);
+            playback.catch((error) => {
+              console.error("Could not start the background audio:", error);
+              handleAudioError();
+            });
+          } catch (error) {
+            console.error("Could not start the background audio:", error);
+            handleAudioError();
           }
-          if (!audioContext) {
-            audioContext = new AudioContextClass();
-            masterGain = audioContext.createGain();
-            masterGain.gain.value = 0.22;
-            masterGain.connect(audioContext.destination);
-          }
-          await audioContext.resume();
-          musicOn = true;
-          playNote();
-          musicTimer = window.setInterval(playNote, 760);
         } else {
-          musicOn = false;
-          window.clearInterval(musicTimer);
-          if (audioContext && masterGain) {
-            masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.08);
-            window.setTimeout(() => {
-              if (!musicOn && masterGain && audioContext) {
-                masterGain.gain.setTargetAtTime(0.22, audioContext.currentTime, 0.08);
-                audioContext.suspend();
-              }
-            }, 400);
-          }
+          audio.pause();
+          updateMusicControl(false);
         }
-        const button = $("#musicToggle");
-        button.setAttribute("aria-pressed", String(musicOn));
-        button.setAttribute("aria-label", musicOn ? "Turn music off" : "Turn music on");
-        $("#musicLabel").textContent = musicOn ? "Music on" : "Music off";
       }
-      $("#musicToggle").addEventListener("click", () => {
-        setMusic(!musicOn).catch((error) => {
-          console.error("Could not start the instrumental audio:", error);
-          $("#musicLabel").textContent = "Audio unavailable";
-        });
-      });
+      musicButton.addEventListener("click", () => setMusic(!musicOn));
 
       const canvas = $("#fireworks");
       const context = canvas.getContext("2d");
@@ -447,9 +403,7 @@
 
       function openSurprise() {
         $("#surpriseScreen").classList.add("is-hidden");
-        if (!musicOn) {
-          setMusic(true).catch(console.error);
-        }
+        if (!musicOn) setMusic(true);
         if (!reduceMotion) {
           burst(window.innerWidth * .5, window.innerHeight * .36, true);
           window.setTimeout(() => burst(window.innerWidth * .25, window.innerHeight * .43), 350);
