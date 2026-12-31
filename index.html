@@ -445,22 +445,25 @@
       }
       window.requestAnimationFrame(drawFireworks);
 
-      let surpriseOpened = false;
       function openSurprise() {
-        if (surpriseOpened) return;
-        surpriseOpened = true;
         $("#surpriseScreen").classList.add("is-hidden");
         if (!musicOn) {
-          setMusic(true).catch((error) => console.error("Could not start the instrumental audio:", error));
+          setMusic(true).catch(console.error);
         }
         if (!reduceMotion) {
           burst(window.innerWidth * .5, window.innerHeight * .36, true);
           window.setTimeout(() => burst(window.innerWidth * .25, window.innerHeight * .43), 350);
           window.setTimeout(() => burst(window.innerWidth * .75, window.innerHeight * .34), 700);
         }
-        $("#openSurprise").focus({ preventScroll: true });
       }
-      $("#openSurprise").addEventListener("click", openSurprise);
+
+      $("#openSurprise").addEventListener("click", () => {
+        openSurprise();
+        document.getElementById("letter").scrollIntoView({
+          behavior: reduceMotion ? "auto" : "smooth"
+        });
+      });
+
       $("#openFromCover").addEventListener("click", openSurprise);
     })();
   </script>
