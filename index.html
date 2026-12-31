@@ -185,13 +185,13 @@
   <header class="topbar">
     <span class="monogram">N &nbsp;·&nbsp; S</span>
     <span>one little surprise</span>
-    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn music on">
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play music">
       <svg class="music-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 13V3l8-1v10M6 13c0 1.1-1.1 2-2.5 2S1 14.1 1 13s1.1-2 2.5-2S6 11.9 6 13Zm8-1c0 1.1-1.1 2-2.5 2S9 13.1 9 12s1.1-2 2.5-2S14 10.9 14 12ZM6 6l8-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span id="musicLabel">Music off</span>
+      <span id="musicLabel">Play music</span>
     </button>
   </header>
-  <audio id="bgMusic" loop>
-    <source src="song.mp3" type="audio/mpeg">
+  <audio id="bgMusic" preload="none" loop>
+    <source src="./Elvis_Presly_-_I_Can_t_Help_Falling_In_Love_With_You_(mp3.pm).mp3" type="audio/mpeg">
   </audio>
   <main>
     <section class="scene hero" id="home" aria-labelledby="hero-title">
@@ -315,8 +315,8 @@
       function updateMusicControl(enabled, unavailable = false) {
         musicOn = enabled;
         musicButton.setAttribute("aria-pressed", String(enabled));
-        musicButton.setAttribute("aria-label", unavailable ? "Music unavailable" : enabled ? "Turn music off" : "Turn music on");
-        musicLabel.textContent = unavailable ? "Music unavailable" : enabled ? "Music on" : "Music off";
+        musicButton.setAttribute("aria-label", unavailable ? "Music unavailable" : enabled ? "Pause music" : "Play music");
+        musicLabel.textContent = unavailable ? "Music unavailable" : enabled ? "Pause music" : "Play music";
       }
       function handleAudioError() {
         audio.pause();
