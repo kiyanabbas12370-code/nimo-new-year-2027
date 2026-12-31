@@ -190,7 +190,9 @@
       <span id="musicLabel">Music off</span>
     </button>
   </header>
-  <audio id="backgroundMusic" src="song.mp3" preload="none" loop></audio>
+  <audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
   <main>
     <section class="scene hero" id="home" aria-labelledby="hero-title">
       <div>
@@ -307,7 +309,7 @@
       });
 
       let musicOn = false;
-      const audio = $("#backgroundMusic");
+      const audio = $("#bgMusic");
       const musicButton = $("#musicToggle");
       const musicLabel = $("#musicLabel");
       function updateMusicControl(enabled, unavailable = false) {
