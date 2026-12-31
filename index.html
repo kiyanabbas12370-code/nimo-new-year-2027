@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100817">
+  <meta name="description" content="A little New Year's surprise for Nimo, with love from Samm.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="For Nimo, with love — Happy New Year 2027">
+  <meta property="og:description" content="A little midnight surprise, made just for you. With love, Samm.">
+  <meta property="og:url" content="https://kiyanabbas12370-code.github.io/nimo-new-year-2027/">
+  <meta property="og:image" content="https://kiyanabbas12370-code.github.io/nimo-new-year-2027/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="For Nimo, with love — Happy New Year 2027">
+  <meta name="twitter:description" content="A little midnight surprise, made just for you. With love, Samm.">
+  <meta name="twitter:image" content="https://kiyanabbas12370-code.github.io/nimo-new-year-2027/preview.jpg">
+  <title>For Nimo, with love</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #100817;
+      --plum: #24102e;
+      --pink: #f4b6d2;
+      --rose: #e88ab7;
+      --gold: #f4d79c;
+      --muted: #c7b4c8;
+      --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--ink);
+      color: #fff8fc;
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+    .sky, .fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .sky { z-index: 0; overflow: hidden; }
+    .fireworks { z-index: 4; }
+    .ambient {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 43%, rgba(92, 36, 91, .38), transparent 48%),
+        radial-gradient(ellipse at 7% 95%, rgba(76, 24, 69, .22), transparent 37%),
+        linear-gradient(160deg, #100817 8%, #1b0d27 55%, #100817 100%);
+    }
+    .grain {
+      position: fixed; inset: 0; z-index: 0; opacity: .12; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,.6) .45px, transparent .6px);
+      background-size: 5px 5px; mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+    }
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 6;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px clamp(20px, 5vw, 72px);
+      color: var(--muted); font-size: 10px; letter-spacing: .24em; text-transform: uppercase;
+      pointer-events: none;
+    }
+    .topbar span { pointer-events: auto; }
+    .monogram { color: var(--gold); font-family: var(--serif); font-size: 16px; letter-spacing: .28em; }
+    .music-toggle {
+      pointer-events: auto; display: inline-flex; align-items: center; gap: 9px;
+      border: 1px solid rgba(244,215,156,.32); border-radius: 99px;
+      background: rgba(20, 9, 28, .58); color: #fff8fc; padding: 10px 14px;
+      cursor: pointer; font-size: 10px; letter-spacing: .13em; text-transform: uppercase;
+      backdrop-filter: blur(12px);
+    }
+    .music-toggle:hover { border-color: var(--gold); }
+    .music-icon { width: 13px; height: 13px; color: var(--gold); }
+    main { position: relative; z-index: 1; }
+    .scene {
+      position: relative; min-height: 100svh; display: grid; place-items: center;
+      padding: 100px 24px 82px; scroll-snap-align: start; isolation: isolate;
+    }
+    .hero { text-align: center; }
+    .hero:before {
+      content: ""; position: absolute; z-index: -1; width: min(75vw, 720px); aspect-ratio: 1;
+      left: 50%; top: 50%; transform: translate(-50%, -51%); border-radius: 50%;
+      background: radial-gradient(circle, rgba(106,48,100,.24), rgba(32,13,42,.12) 48%, transparent 70%);
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 12px; color: var(--gold); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; }
+    .eyebrow:before, .eyebrow:after { content: ""; height: 1px; width: 27px; background: linear-gradient(90deg, transparent, var(--gold)); opacity: .7; }
+    .eyebrow:after { transform: scaleX(-1); }
+    h1 {
+      margin: 22px 0 0; color: #fff7fb; font: 400 clamp(64px, 12vw, 148px)/.92 var(--serif);
+      letter-spacing: -.065em; text-shadow: 0 8px 50px rgba(232,138,183,.14);
+    }
+    h1 em { color: var(--pink); font-weight: 400; }
+    .subtitle { margin: 23px 0 0; color: #d8c8d7; font: 400 clamp(15px, 2vw, 19px)/1.7 var(--serif); letter-spacing: .025em; }
+    .countdown-wrap { margin-top: clamp(35px, 7vh, 65px); }
+    .countdown-label { color: #c6afc5; font-size: 9px; letter-spacing: .28em; text-transform: uppercase; }
+    .countdown { display: flex; justify-content: center; gap: clamp(12px, 3vw, 36px); margin-top: 18px; }
+    .time-unit { min-width: clamp(56px, 10vw, 94px); }
+    .time-number { display: block; color: #fff5fb; font: 400 clamp(36px, 7vw, 65px)/1 var(--serif); font-variant-numeric: tabular-nums; }
+    .time-name { display: block; margin-top: 8px; color: #b89cb9; font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
+    .separator { color: var(--gold); font: 400 32px/1 var(--serif); opacity: .8; padding-top: 4px; }
+    .happy { display: none; margin: 18px 0 0; color: var(--gold); font: italic 400 clamp(30px, 6vw, 54px)/1.1 var(--serif); }
+    .countdown-wrap.is-happy .countdown-label, .countdown-wrap.is-happy .countdown { display: none; }
+    .countdown-wrap.is-happy .happy { display: block; }
+    .open-button {
+      position: relative; display: inline-flex; align-items: center; gap: 13px; margin-top: 40px;
+      padding: 15px 22px; border: 1px solid rgba(244,215,156,.72); border-radius: 99px;
+      background: linear-gradient(135deg, rgba(244,215,156,.14), rgba(232,138,183,.12));
+      color: #fff8fc; cursor: pointer; font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+      transition: transform .25s ease, background .25s ease, box-shadow .25s ease;
+      box-shadow: 0 0 30px rgba(244,215,156,.06);
+    }
+    .open-button:hover { transform: translateY(-2px); background: rgba(244,215,156,.2); box-shadow: 0 0 34px rgba(244,215,156,.16); }
+    .open-button svg { width: 16px; height: 16px; color: var(--gold); }
+    .signature { margin-top: 19px; color: #bda8bd; font: italic 400 14px var(--serif); }
+    .date-note { position: absolute; bottom: 45px; color: #8f7b91; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .scroll-control {
+      position: absolute; bottom: 24px; right: clamp(22px, 5vw, 72px);
+      display: flex; align-items: center; gap: 9px; border: 0; background: transparent;
+      color: #cdb9ca; cursor: pointer; font-size: 9px; letter-spacing: .18em; text-transform: uppercase;
+    }
+    .scroll-control svg { width: 16px; height: 16px; color: var(--gold); transition: transform .2s; }
+    .scroll-control:hover svg { transform: translateY(3px); }
+    .scroll-control.prev { left: clamp(22px, 5vw, 72px); right: auto; }
+    .letter { width: min(100%, 650px); padding: clamp(30px, 6vw, 62px); text-align: center; border: 1px solid rgba(244,215,156,.2); background: linear-gradient(135deg, rgba(48,25,53,.7), rgba(22,12,31,.83)); box-shadow: 0 28px 100px rgba(0,0,0,.22); backdrop-filter: blur(14px); }
+    .letter .eyebrow { margin-bottom: 25px; }
+    .letter h2, .final h2 { margin: 0; color: var(--pink); font: 400 clamp(36px, 7vw, 66px)/1.05 var(--serif); letter-spacing: -.035em; }
+    .letter p { margin: 19px 0 0; color: #e1d2e0; font: 400 clamp(15px, 2vw, 18px)/1.9 var(--serif); }
+    .letter .signoff { margin-top: 28px; color: var(--gold); font-style: italic; }
+    .final { text-align: center; max-width: 700px; }
+    .final h2 { font-size: clamp(52px, 10vw, 105px); }
+    .final p { max-width: 470px; margin: 22px auto 0; color: #d7c8d8; font: 400 17px/1.8 var(--serif); }
+    .final .year { display: block; margin-top: 24px; color: var(--gold); font: 400 clamp(80px, 18vw, 180px)/.9 var(--serif); letter-spacing: -.06em; text-shadow: 0 0 55px rgba(244,215,156,.2); }
+    .heart-seal { width: 34px; height: 34px; margin: 0 auto 24px; color: var(--gold); }
+    .floaty {
+      position: absolute; bottom: -40px; opacity: 0; pointer-events: none;
+      animation: drift var(--duration, 12s) linear var(--delay, 0s) infinite;
+      color: var(--tint, #f4b6d2); filter: drop-shadow(0 0 10px currentColor);
+    }
+    .floaty.heart { font-size: var(--size, 17px); }
+    .floaty.star { width: var(--size, 13px); height: var(--size, 13px); }
+    @keyframes drift { 0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(.75); opacity: 0; } 12% { opacity: .75; } 75% { opacity: .6; } 100% { transform: translate3d(var(--sway, 30px), -112vh, 0) rotate(240deg) scale(1.1); opacity: 0; } }
+    .surprise-screen {
+      position: fixed; inset: 0; z-index: 8; display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(ellipse at center, rgba(52,24,57,.94), rgba(16,8,23,.98) 70%);
+      text-align: center; transition: opacity .8s ease, visibility .8s ease;
+    }
+    .surprise-screen.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .surprise-card { width: min(100%, 540px); }
+    .surprise-card .seal { color: var(--gold); font-size: 28px; }
+    .surprise-card p { margin: 19px 0 0; color: #c8b6c9; font-size: 10px; letter-spacing: .26em; text-transform: uppercase; }
+    .surprise-card h2 { margin: 20px 0 0; color: #fff6fb; font: 400 clamp(48px, 10vw, 84px)/.99 var(--serif); letter-spacing: -.055em; }
+    .surprise-card h2 em { color: var(--pink); }
+    .surprise-card .open-button { margin-top: 36px; }
+    .footer-credit { position: absolute; bottom: 20px; color: #78677c; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    @media (max-width: 560px) {
+      .topbar { padding: 17px 18px; font-size: 8px; letter-spacing: .15em; }
+      .monogram { font-size: 13px; letter-spacing: .2em; }
+      .music-toggle { padding: 9px 10px; font-size: 8px; gap: 6px; }
+      .scene { padding: 85px 18px 78px; min-height: 100svh; }
+      .hero h1 { margin-top: 25px; }
+      .subtitle { max-width: 280px; margin-inline: auto; }
+      .countdown { gap: 8px; }
+      .time-unit { min-width: 54px; }
+      .time-name { font-size: 7px; letter-spacing: .14em; }
+      .separator { font-size: 23px; }
+      .date-note { bottom: 29px; font-size: 7px; letter-spacing: .13em; }
+      .scroll-control { bottom: 12px; font-size: 8px; }
+      .letter { padding: 32px 23px; }
+      .letter p { line-height: 1.8; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <canvas class="fireworks" id="fireworks" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <span class="monogram">N &nbsp;·&nbsp; S</span>
+    <span>one little surprise</span>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Turn music on">
+      <svg class="music-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 13V3l8-1v10M6 13c0 1.1-1.1 2-2.5 2S1 14.1 1 13s1.1-2 2.5-2S6 11.9 6 13Zm8-1c0 1.1-1.1 2-2.5 2S9 13.1 9 12s1.1-2 2.5-2S14 10.9 14 12ZM6 6l8-1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span id="musicLabel">Music off</span>
+    </button>
+  </header>
+  <main>
+    <section class="scene hero" id="home" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">a new year, a new little wish</div>
+        <h1 id="hero-title">For <em>Nimo</em></h1>
+        <p class="subtitle">May every little thing you dream of find its way to you.</p>
+        <div class="countdown-wrap" id="countdownWrap" aria-live="polite">
+          <div class="countdown-label">counting down to our next beginning</div>
+          <div class="countdown" aria-label="Time until the new year">
+            <div class="time-unit"><span class="time-number" id="days">00</span><span class="time-name">days</span></div><span class="separator" aria-hidden="true">:</span>
+            <div class="time-unit"><span class="time-number" id="hours">00</span><span class="time-name">hours</span></div><span class="separator" aria-hidden="true">:</span>
+            <div class="time-unit"><span class="time-number" id="minutes">00</span><span class="time-name">minutes</span></div><span class="separator" aria-hidden="true">:</span>
+            <div class="time-unit"><span class="time-number" id="seconds">00</span><span class="time-name">seconds</span></div>
+          </div>
+          <p class="happy" id="happyMessage">Happy New Year, Nimo ✨</p>
+        </div>
+        <button class="open-button" id="openSurprise" type="button">
+          Open Your Surprise
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="signature">with all my love, Samm</div>
+      </div>
+      <div class="date-note">the day our story got a little brighter · 21 October 2026</div>
+      <button class="scroll-control" type="button" data-scroll="letter" aria-label="Scroll to the little note">a little note <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+    <section class="scene" id="letter" aria-labelledby="letter-title">
+      <article class="letter">
+        <div class="eyebrow">a note from my heart</div>
+        <h2 id="letter-title">Dear Nimo,</h2>
+        <p>Some dates become little treasures. <br>21 October 2026 is one of mine — the day a beautiful new chapter began.</p>
+        <p>As this year turns into the next, I hope it brings you the same warmth, joy, and magic you bring into my world. Here's to every laugh, every dream, and all the lovely moments still waiting for us.</p>
+        <p class="signoff">Always yours, <br>Samm ♡</p>
+      </article>
+      <button class="scroll-control prev" type="button" data-scroll="home" aria-label="Scroll back to the beginning"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>the beginning</button>
+      <button class="scroll-control" type="button" data-scroll="final" aria-label="Scroll to the new year">one more wish <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+    <section class="scene" id="final" aria-labelledby="final-title">
+      <div class="final">
+        <svg class="heart-seal" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 27S3.5 19.3 3.5 10.9A6.3 6.3 0 0 1 16 9.2a6.3 6.3 0 0 1 12.5 1.7C28.5 19.3 16 27 16 27Z" stroke="currentColor" stroke-width="1.2"/><path d="M16 13v7m-3.5-3.5h7" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
+        <div class="eyebrow">all my wishes, in one place</div>
+        <h2 id="final-title">To us &<br>to everything ahead.</h2>
+        <p>Whatever this new year brings, I hope we meet it with open hearts and a little sparkle.</p>
+        <span class="year">2027</span>
+      </div>
+      <button class="scroll-control prev" type="button" data-scroll="letter" aria-label="Scroll back to the note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 10 5-5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>the note</button>
+      <button class="scroll-control" type="button" data-scroll="home" aria-label="Return to the beginning">from the top <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 6 5 5 5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </section>
+  </main>
+  <div class="surprise-screen" id="surpriseScreen" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle">
+    <div class="surprise-card">
+      <div class="seal" aria-hidden="true">✧</div>
+      <p>just for you, Nimo</p>
+      <h2 id="surpriseTitle">A little <em>love</em><br>for the year ahead.</h2>
+      <button class="open-button" id="openFromCover" type="button">Open Your Surprise <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="footer-credit">made with love by Samm · 21 October 2026</div>
+  </div>
+  <script>
+    (() => {
+      "use strict";
+      const $ = (selector) => document.querySelector(selector);
+      const sky = $("#sky");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function addFloaties() {
+        if (reduceMotion) return;
+        const symbols = ["heart", "star"];
+        const count = window.innerWidth < 600 ? 16 : 28;
+        for (let i = 0; i < count; i += 1) {
+          const item = document.createElement("span");
+          const kind = symbols[Math.floor(Math.random() * symbols.length)];
+          item.className = `floaty ${kind}`;
+          item.style.left = `${Math.random() * 100}%`;
+          item.style.setProperty("--duration", `${10 + Math.random() * 15}s`);
+          item.style.setProperty("--delay", `${-Math.random() * 24}s`);
+          item.style.setProperty("--size", `${9 + Math.random() * 15}px`);
+          item.style.setProperty("--sway", `${Math.round(Math.random() * 90 - 45)}px`);
+          item.style.setProperty("--tint", ["#f4b6d2", "#f4d79c", "#cf9ad2", "#fff0f7"][i % 4]);
+          if (kind === "heart") item.textContent = "♥";
+          else item.innerHTML = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m10 1.4 2.1 5.2 5.6.4-4.3 3.6 1.4 5.5-4.8-3-4.8 3 1.4-5.5-4.3-3.6 5.6-.4L10 1.4Z"/></svg>';
+          sky.append(item);
+        }
+      }
+      addFloaties();
+
+      const countdownWrap = $("#countdownWrap");
+      const countdownTarget = new Date(2027, 0, 1, 0, 0, 0, 0);
+      const pad = (value) => String(value).padStart(2, "0");
+      function updateCountdown() {
+        const remaining = countdownTarget.getTime() - Date.now();
+        if (remaining <= 0) {
+          countdownWrap.classList.add("is-happy");
+          $("#happyMessage").textContent = "Happy New Year, Nimo ✨";
+          return;
+        }
+        const days = Math.floor(remaining / 86400000);
+        const hours = Math.floor((remaining % 86400000) / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+        $("#days").textContent = pad(days);
+        $("#hours").textContent = pad(hours);
+        $("#minutes").textContent = pad(minutes);
+        $("#seconds").textContent = pad(seconds);
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      document.querySelectorAll("[data-scroll]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const section = document.getElementById(button.dataset.scroll);
+          if (!section) throw new Error(`Missing page section: ${button.dataset.scroll}`);
+          section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        });
+      });
+
+      let audioContext;
+      let masterGain;
+      let musicTimer;
+      let noteIndex = 0;
+      let musicOn = false;
+      const melody = [
+        [261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 440.00],
+        [174.61, 220.00, 261.63, 349.23], [196.00, 246.94, 293.66, 392.00]
+      ];
+      function playNote() {
+        if (!audioContext || !masterGain || audioContext.state !== "running") return;
+        const chord = melody[Math.floor(noteIndex / 4) % melody.length];
+        const frequency = chord[noteIndex % chord.length];
+        const now = audioContext.currentTime;
+        const tone = audioContext.createOscillator();
+        const volume = audioContext.createGain();
+        tone.type = "sine";
+        tone.frequency.setValueAtTime(frequency, now);
+        volume.gain.setValueAtTime(0.0001, now);
+        volume.gain.exponentialRampToValueAtTime(0.11, now + 0.14);
+        volume.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+        tone.connect(volume);
+        volume.connect(masterGain);
+        tone.start(now);
+        tone.stop(now + 2.85);
+        if (noteIndex % 4 === 0) {
+          const bass = audioContext.createOscillator();
+          const bassGain = audioContext.createGain();
+          bass.type = "triangle";
+          bass.frequency.value = chord[0] / 2;
+          bassGain.gain.setValueAtTime(0.0001, now);
+          bassGain.gain.exponentialRampToValueAtTime(0.055, now + 0.2);
+          bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+          bass.connect(bassGain);
+          bassGain.connect(masterGain);
+          bass.start(now);
+          bass.stop(now + 3.45);
+        }
+        noteIndex += 1;
+      }
+      async function setMusic(enabled) {
+        if (enabled) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) {
+            $("#musicLabel").textContent = "Audio unavailable";
+            return;
+          }
+          if (!audioContext) {
+            audioContext = new AudioContextClass();
+            masterGain = audioContext.createGain();
+            masterGain.gain.value = 0.22;
+            masterGain.connect(audioContext.destination);
+          }
+          await audioContext.resume();
+          musicOn = true;
+          playNote();
+          musicTimer = window.setInterval(playNote, 760);
+        } else {
+          musicOn = false;
+          window.clearInterval(musicTimer);
+          if (audioContext && masterGain) {
+            masterGain.gain.setTargetAtTime(0, audioContext.currentTime, 0.08);
+            window.setTimeout(() => {
+              if (!musicOn && masterGain && audioContext) {
+                masterGain.gain.setTargetAtTime(0.22, audioContext.currentTime, 0.08);
+                audioContext.suspend();
+              }
+            }, 400);
+          }
+        }
+        const button = $("#musicToggle");
+        button.setAttribute("aria-pressed", String(musicOn));
+        button.setAttribute("aria-label", musicOn ? "Turn music off" : "Turn music on");
+        $("#musicLabel").textContent = musicOn ? "Music on" : "Music off";
+      }
+      $("#musicToggle").addEventListener("click", () => {
+        setMusic(!musicOn).catch((error) => {
+          console.error("Could not start the instrumental audio:", error);
+          $("#musicLabel").textContent = "Audio unavailable";
+        });
+      });
+
+      const canvas = $("#fireworks");
+      const context = canvas.getContext("2d");
+      let particles = [];
+      let lastBurst = 0;
+      let yearLabelUntil = 0;
+      function resizeCanvas() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(window.innerWidth * ratio);
+        canvas.height = Math.round(window.innerHeight * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+      function burst(x = window.innerWidth * (.2 + Math.random() * .6), y = window.innerHeight * (.18 + Math.random() * .4), label = false) {
+        const hue = [326, 43, 274, 350, 25][Math.floor(Math.random() * 5)];
+        const total = label ? 100 : 56;
+        for (let i = 0; i < total; i += 1) {
+          const angle = (Math.PI * 2 * i) / total;
+          const speed = 1.1 + Math.random() * (label ? 4.1 : 3.4);
+          particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, decay: .007 + Math.random() * .009, hue, size: 1.2 + Math.random() * 2.2 });
+        }
+        if (label) yearLabelUntil = performance.now() + 2100;
+      }
+      function drawFireworks(time) {
+        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        particles = particles.filter((particle) => particle.life > 0);
+        for (const particle of particles) {
+          particle.x += particle.vx;
+          particle.y += particle.vy;
+          particle.vy += .014;
+          particle.vx *= .992;
+          particle.life -= particle.decay;
+          context.globalAlpha = Math.max(0, particle.life);
+          context.fillStyle = `hsl(${particle.hue} 82% 76%)`;
+          context.beginPath();
+          context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.globalAlpha = 1;
+        if (time < yearLabelUntil) {
+          context.save();
+          context.textAlign = "center";
+          context.font = `italic 400 ${Math.min(58, window.innerWidth * .12)}px Georgia, serif`;
+          context.fillStyle = "rgba(244,215,156,.94)";
+          context.shadowColor = "#f4d79c";
+          context.shadowBlur = 20;
+          context.globalAlpha = Math.min(1, (yearLabelUntil - time) / 500);
+          context.fillText("2027", window.innerWidth / 2, window.innerHeight * .27);
+          context.restore();
+        }
+        if (!reduceMotion && time - lastBurst > 5200 && !$("#surpriseScreen").classList.contains("is-hidden")) {
+          lastBurst = time;
+          burst();
+        }
+        window.requestAnimationFrame(drawFireworks);
+      }
+      window.requestAnimationFrame(drawFireworks);
+
+      let surpriseOpened = false;
+      function openSurprise() {
+        if (surpriseOpened) return;
+        surpriseOpened = true;
+        $("#surpriseScreen").classList.add("is-hidden");
+        if (!musicOn) {
+          setMusic(true).catch((error) => console.error("Could not start the instrumental audio:", error));
+        }
+        if (!reduceMotion) {
+          burst(window.innerWidth * .5, window.innerHeight * .36, true);
+          window.setTimeout(() => burst(window.innerWidth * .25, window.innerHeight * .43), 350);
+          window.setTimeout(() => burst(window.innerWidth * .75, window.innerHeight * .34), 700);
+        }
+        $("#openSurprise").focus({ preventScroll: true });
+      }
+      $("#openSurprise").addEventListener("click", openSurprise);
+      $("#openFromCover").addEventListener("click", openSurprise);
+    })();
+  </script>
+</body>
+</html>
